@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5b9766d] - 2026-12-23 19:18:00 IST
+
+- **Progression**: `389e32d` --> `1cb6b82` --> `5b9766d`
+- **Old Commit Hash**: `389e32d` (changelog commit: `1cb6b82`)
+- **New Commit Hash**: `5b9766d`
+- **Timestamp (IST)**: `2026-12-23 19:18:00 IST`
+- **Commit Message**: `feat(scaffold): add Train Tail flutter project skeleton`
+
+### Progression Summary
+Added the initial Train Tail Flutter scaffold inside Source-Code: pubspec.yaml (train_tail, shared_preferences), analysis_options.yaml, and web/index.html.
+Added data models for dog profile, command lessons, problem plans, training sessions, plus the SharedPreferences-backed LocalStore with versioned JSON keys.
+Added app constants and reusable Material 3 ProgressRing and SectionHeader widgets; created feature/test/screenshot folders.
+Screenshot: screenshot not captured (assets/screenshots/01-home-shell.png; Flutter toolchain is not installed on this machine).
+
+### Keylogger Report
+mobile-application/setup/keylogger/Windows/logs/ holds only .gitkeep, so no session log exists for this checkpoint.
+The newest available log is Common-Template-main/setup/keylogger/Windows/logs/2026-12-23__15-18-33.log (ends 15:52:46), which predates this scaffold work and covers earlier VS Code/Notepad/Brave setup activity.
+No keylogger activity was fabricated or used to justify the staged changes; the commit contains only the explicitly approved scaffold files.
+
+---
+
 ## [389e32d] - 2026-12-23 15:50:14 IST
 
 - **Progression**: `6fa96e4` --> `389e32d`
