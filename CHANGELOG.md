@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1cb87fe] - 2026-12-24 15:09:06 IST
+
+- **Progression**: `333c292` --> `2fc5881` --> `1cb87fe`
+- **Old Commit Hash**: `333c292` (changelog commit: `2fc5881`)
+- **New Commit Hash**: `1cb87fe`
+- **Timestamp (IST)**: `2026-12-24 15:09:06 IST`
+- **Commit Message**: `build(android): generate Android platform scaffold for Train Tail`
+
+### Progression Summary
+Generated the Android platform scaffold with flutter create --platforms=android so release APK and App Bundle builds can be produced.
+Added project .gitignore, .metadata and pubspec.lock; excluded generated local.properties and other gitignored Android artifacts.
+Removed the incompatible default Flutter counter test; flutter analyze is clean and all 16 tests still pass.
+Temporary JDK 17 and Android SDK command-line tools are downloading in the approved temp folder for the release build verification.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/ still contains only 2026-12-23__15-18-33.log (5365 bytes, ends 15:52:46), predating this checkpoint.
+setup/keylogger/Windows/check.ps1 reported BUILT no, RUNNING no, LOGGING no with that idle log.
+No new keylogger session was produced for this checkpoint in setup/keylogger/Windows/logs/.
+No keylogger activity was fabricated; the commit contains only the 22 generated Android scaffold and lockfile entries.
+
+---
+
 ## [333c292] - 2026-12-24 13:11:59 IST
 
 - **Progression**: `e59849a` --> `bfa5074` --> `333c292`
