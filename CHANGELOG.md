@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [66c8533] - 2026-12-24 20:24:13 IST
+
+- **Progression**: `1cb87fe` --> `a94956a` --> `66c8533`
+- **Old Commit Hash**: `1cb87fe` (changelog commit: `a94956a`)
+- **New Commit Hash**: `66c8533`
+- **Timestamp (IST)**: `2026-12-24 20:24:13 IST`
+- **Commit Message**: `feat(auth): add local email and password account creation and login`
+
+### Progression Summary
+Added an email/password login and account creation screen gating the app, with locally stored salted SHA-256 password hashes and persistent sessions.
+Added sign-out in Profile & settings, crypto dependency, and 21 passing tests including new auth unit and widget coverage.
+Includes assets/screenshots/02-release-web.png (1536x864, 66873 bytes) from the release web build; screenshot not captured for the auth screen because the desktop capture returned a stale frame.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/ still contains only 2026-12-23__15-18-33.log (5365 bytes, ends 15:52:46), predating this checkpoint.
+setup/keylogger/Windows/check.ps1 reported BUILT no, RUNNING no, LOGGING no with that idle log.
+No new keylogger session was produced for this checkpoint; no keylogger activity was fabricated.
+
+---
+
 ## [1cb87fe] - 2026-12-24 15:09:06 IST
 
 - **Progression**: `333c292` --> `2fc5881` --> `1cb87fe`
