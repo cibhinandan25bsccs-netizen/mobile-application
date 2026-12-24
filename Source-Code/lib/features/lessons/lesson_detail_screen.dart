@@ -7,7 +7,6 @@ import '../../data/models/command_lesson.dart';
 import '../../data/models/training_session.dart';
 import '../../data/seed/lessons_seed.dart';
 import '../../features/clicker/clicker_screen.dart';
-import '../../state/train_tail_controller.dart';
 
 class LessonDetailScreen extends StatelessWidget {
   final CommandId commandId;

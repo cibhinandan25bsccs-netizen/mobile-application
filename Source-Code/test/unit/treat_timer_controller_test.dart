@@ -1,3 +1,4 @@
+// ignore: depend_on_referenced_packages
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:train_tail/features/clicker/treat_timer_controller.dart';

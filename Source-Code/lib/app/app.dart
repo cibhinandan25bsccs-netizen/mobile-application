@@ -34,15 +34,15 @@ class TrainTailApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        return MaterialApp(
-          title: AppConstants.appName,
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(),
-          darkTheme: AppTheme.dark(),
-          themeMode: controller.themeMode,
-          home: TrainTailScope(
-            controller: controller,
-            child: const MainShell(),
+        return TrainTailScope(
+          controller: controller,
+          child: MaterialApp(
+            title: AppConstants.appName,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            themeMode: controller.themeMode,
+            home: const MainShell(),
           ),
         );
       },

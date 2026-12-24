@@ -10,7 +10,6 @@ import '../../core/widgets/section_header.dart';
 import '../../data/models/command_lesson.dart';
 import '../../data/models/training_session.dart';
 import '../../data/seed/lessons_seed.dart';
-import '../../state/train_tail_controller.dart';
 import 'treat_timer_controller.dart';
 
 class ClickerScreen extends StatefulWidget {
@@ -252,7 +251,7 @@ class _ClickerScreenState extends State<ClickerScreen> {
                                 selected: _timer.totalSeconds == seconds,
                                 onSelected: (_) => _timer.setPreset(seconds),
                               ),
-                            ),
+                            ).toList(),
                           ),
                           const SizedBox(height: 16),
                           ProgressRing(

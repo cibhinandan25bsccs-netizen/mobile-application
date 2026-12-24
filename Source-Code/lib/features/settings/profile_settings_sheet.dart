@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../app/app.dart';
 import '../../data/models/dog_profile.dart';
-import '../../state/train_tail_controller.dart';
 
 /// Editable dog profile, appearance and clicker feedback preferences.
 class ProfileSettingsSheet extends StatefulWidget {
@@ -20,11 +19,21 @@ class _ProfileSettingsSheetState extends State<ProfileSettingsSheet> {
   late bool _sound;
   late bool _haptics;
 
+  bool _initialized = false;
+
   @override
   void initState() {
     super.initState();
+    _nameController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
     final controller = TrainTailScope.of(context);
-    _nameController = TextEditingController(text: controller.profile.name);
+    _nameController.text = controller.profile.name;
     _stage = controller.profile.stage;
     _goalMinutes = controller.profile.dailyGoalMinutes;
     _themeMode = controller.preferences.themeMode;

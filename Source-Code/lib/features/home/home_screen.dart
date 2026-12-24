@@ -7,7 +7,6 @@ import '../../core/widgets/section_header.dart';
 import '../../data/models/command_lesson.dart';
 import '../../data/models/dog_profile.dart';
 import '../../data/models/training_session.dart';
-import '../../data/seed/lessons_seed.dart';
 import '../../features/lessons/lesson_detail_screen.dart';
 import '../../state/train_tail_controller.dart';
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app.dart';
 import '../../core/widgets/section_header.dart';
+import '../../data/models/dog_profile.dart';
 import '../../data/models/problem_plan.dart';
 import '../../data/seed/solver_seed.dart';
 import '../../state/train_tail_controller.dart';
