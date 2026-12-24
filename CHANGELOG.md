@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d8c4b6a] - 2026-12-24 20:37:35 IST
+
+- **Progression**: `66c8533` --> `06758f9` --> `d8c4b6a`
+- **Old Commit Hash**: `66c8533` (changelog commit: `06758f9`)
+- **New Commit Hash**: `d8c4b6a`
+- **Timestamp (IST)**: `2026-12-24 20:37:35 IST`
+- **Commit Message**: `fix(android): set Train Tail app label and add release APK artifact`
+
+### Progression Summary
+Set the Android launcher label to Train Tail in AndroidManifest.xml and rebuilt the release APK and App Bundle.
+Copied the signature-verified APK to apk/TrainTail-1.0.0.apk (22274269 bytes), downloadable at http://localhost:8080/TrainTail-1.0.0.apk; apksigner verified v1/v2, minSdk 21, targetSdk 35.
+Final checks passed: analyze clean, 21/21 tests and web/APK/AAB release builds; latest real screenshot is assets/screenshots/02-release-web.png (screenshot not captured for this checkpoint).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/ still contains only 2026-12-23__15-18-33.log (5365 bytes, ends 15:52:46), predating this checkpoint.
+setup/keylogger/Windows/check.ps1 reported BUILT no, RUNNING no, LOGGING no with that idle log.
+No new keylogger session was produced for this checkpoint; no keylogger activity was fabricated.
+
+---
+
 ## [66c8533] - 2026-12-24 20:24:13 IST
 
 - **Progression**: `1cb87fe` --> `a94956a` --> `66c8533`
