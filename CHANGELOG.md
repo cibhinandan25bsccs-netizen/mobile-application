@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [333c292] - 2026-12-24 13:11:59 IST
+
+- **Progression**: `e59849a` --> `bfa5074` --> `333c292`
+- **Old Commit Hash**: `e59849a` (changelog commit: `bfa5074`)
+- **New Commit Hash**: `333c292`
+- **Timestamp (IST)**: `2026-12-24 13:11:59 IST`
+- **Commit Message**: `fix(app): resolve analyzer issues and widget test failures`
+
+### Progression Summary
+Resolved Flutter analyzer errors and warnings across clicker, solver, home, lessons and settings screens.
+Moved TrainTailScope above MaterialApp and moved settings scope lookup into didChangeDependencies so pushed routes resolve app state.
+Rewrote widget smoke tests with tab-scoped finders and ensureVisible; flutter analyze reports no issues and all 16 tests pass.
+Captured the running Chrome home shell to assets/screenshots/01-home-shell.png (1536x864) after launching on port 8080.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/ contains only 2026-12-23__15-18-33.log (5365 bytes, ends 15:52:46), predating this checkpoint.
+That log records earlier VS Code work on IMPLEMENTATION_PLAN.md and a system shutdown, not this analyzer and test fix pass.
+No new keylogger session was produced for this checkpoint in setup/keylogger/Windows/logs/.
+No keylogger activity was fabricated; the commit contains only the 11 explicitly approved files including the new screenshot.
+
+---
+
 ## [e59849a] - 2026-12-24 10:42:34 IST
 
 - **Progression**: `5b9766d` --> `8fc83be` --> `e59849a`
