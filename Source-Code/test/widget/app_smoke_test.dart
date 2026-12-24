@@ -3,12 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_tail/app/app.dart';
 import 'package:train_tail/data/models/command_lesson.dart';
+import 'package:train_tail/state/auth_controller.dart';
 import 'package:train_tail/state/train_tail_controller.dart';
 
 Future<TrainTailController> _pumpApp(WidgetTester tester) async {
   final controller = TrainTailController();
-  await controller.init();
-  await tester.pumpWidget(TrainTailApp(controller: controller));
+  final auth = AuthController();
+  await Future.wait([controller.init(), auth.init()]);
+  await auth.signUp(email: 'trainer@example.com', password: 'password123');
+  await tester.pumpWidget(
+    TrainTailApp(controller: controller, authController: auth),
+  );
   await tester.pumpAndSettle();
   return controller;
 }

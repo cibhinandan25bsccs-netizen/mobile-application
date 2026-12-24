@@ -3,11 +3,28 @@ import 'package:flutter/material.dart';
 import '../core/constants/app_constants.dart';
 import '../features/clicker/clicker_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/auth/auth_screen.dart';
 import '../features/lessons/lessons_screen.dart';
 import '../features/solver/solver_screen.dart';
 import '../features/settings/profile_settings_sheet.dart';
+import '../state/auth_controller.dart';
 import '../state/train_tail_controller.dart';
 import 'theme.dart';
+
+/// Provides the authentication controller and rebuilds dependents on changes.
+class AuthScope extends InheritedNotifier<AuthController> {
+  const AuthScope({
+    super.key,
+    required AuthController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static AuthController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AuthScope>();
+    assert(scope != null, 'No AuthScope found in context');
+    return scope!.notifier!;
+  }
+}
 
 /// Provides the controller to the widget tree and rebuilds dependents on changes.
 class TrainTailScope extends InheritedNotifier<TrainTailController> {
@@ -26,24 +43,42 @@ class TrainTailScope extends InheritedNotifier<TrainTailController> {
 
 class TrainTailApp extends StatelessWidget {
   final TrainTailController controller;
+  final AuthController authController;
 
-  const TrainTailApp({super.key, required this.controller});
+  const TrainTailApp({
+    super.key,
+    required this.controller,
+    required this.authController,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        return TrainTailScope(
-          controller: controller,
-          child: MaterialApp(
-            title: AppConstants.appName,
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light(),
-            darkTheme: AppTheme.dark(),
-            themeMode: controller.themeMode,
-            home: const MainShell(),
-          ),
+        return ListenableBuilder(
+          listenable: authController,
+          builder: (context, __) {
+            return AuthScope(
+              controller: authController,
+              child: TrainTailScope(
+                controller: controller,
+                child: MaterialApp(
+                  // Recreate the Navigator when auth state flips so the gate
+                  // replaces the active route instead of leaving a stale one.
+                  key: ValueKey<bool>(authController.isSignedIn),
+                  title: AppConstants.appName,
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.light(),
+                  darkTheme: AppTheme.dark(),
+                  themeMode: controller.themeMode,
+                  home: authController.isSignedIn
+                      ? const MainShell()
+                      : AuthScreen(authController: authController),
+                ),
+              ),
+            );
+          },
         );
       },
     );

@@ -8,6 +8,10 @@
   static const String completedSolverActionsKey = 'tt_completed_solver_actions_v1';
   static const String trainingSessionsKey = 'tt_training_sessions_v1';
   static const String preferencesKey = 'tt_preferences_v1';
+  static const String accountsKey = 'tt_accounts_v1';
+  static const String sessionEmailKey = 'tt_session_email_v1';
+
+  static const int minPasswordLength = 8;
 
   static const List<int> treatTimerPresetsSeconds = [3, 5, 10, 15, 30];
   static const int defaultTreatTimerSeconds = 5;

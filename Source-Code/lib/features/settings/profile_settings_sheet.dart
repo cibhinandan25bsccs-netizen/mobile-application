@@ -205,6 +205,11 @@ class _ProfileSettingsSheetState extends State<ProfileSettingsSheet> {
                 value: _haptics,
                 onChanged: (value) => setState(() => _haptics = value),
               ),
+              const Divider(height: 24),
+              _AccountSection(
+                email: AuthScope.of(context).email,
+                onSignOut: () => AuthScope.of(context).signOut(),
+              ),
               const Divider(height: 20),
               FilledButton(
                 onPressed: _save,
@@ -225,6 +230,46 @@ class _ProfileSettingsSheetState extends State<ProfileSettingsSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _AccountSection extends StatelessWidget {
+  final String? email;
+  final VoidCallback onSignOut;
+
+  const _AccountSection({required this.email, required this.onSignOut});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Account', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            Icon(Icons.account_circle_outlined,
+                size: 20, color: scheme.primary),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                email ?? 'Not signed in',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            OutlinedButton.icon(
+              onPressed: onSignOut,
+              icon: const Icon(Icons.logout, size: 18),
+              label: const Text('Sign out'),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

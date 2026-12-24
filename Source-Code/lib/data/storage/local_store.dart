@@ -1,5 +1,6 @@
 ﻿import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/auth_account.dart';
 import '../models/dog_profile.dart';
 import '../models/training_session.dart';
 import '../../core/constants/app_constants.dart';
@@ -144,5 +145,44 @@ class LocalStore {
     await p.remove(AppConstants.completedLessonStepsKey);
     await p.remove(AppConstants.completedSolverActionsKey);
     await p.remove(AppConstants.trainingSessionsKey);
+  }
+
+  Future<Map<String, AuthAccount>> loadAccounts() async {
+    final p = await _prefs;
+    final raw = p.getString(AppConstants.accountsKey);
+    if (raw == null) return {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map(
+        (email, value) => MapEntry(
+          email,
+          AuthAccount.fromJson(value as Map<String, dynamic>),
+        ),
+      );
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveAccounts(Map<String, AuthAccount> accounts) async {
+    final p = await _prefs;
+    await p.setString(
+      AppConstants.accountsKey,
+      jsonEncode(accounts.map((k, v) => MapEntry(k, v.toJson()))),
+    );
+  }
+
+  Future<String?> loadSessionEmail() async {
+    final p = await _prefs;
+    return p.getString(AppConstants.sessionEmailKey);
+  }
+
+  Future<void> saveSessionEmail(String? email) async {
+    final p = await _prefs;
+    if (email == null) {
+      await p.remove(AppConstants.sessionEmailKey);
+    } else {
+      await p.setString(AppConstants.sessionEmailKey, email);
+    }
   }
 }
